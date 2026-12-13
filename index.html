@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SELENE — The Complete Guide to Earth's Moon</title>
+  <meta name="description" content="An interactive, space-themed guide to Earth's Moon: formation, structure, phases, orbital mechanics, global lunar missions, timeline, facts, quiz, and voice expert." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle animated starfield background -->
+  <canvas id="starfield-canvas" class="starfield-bg" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SELENE Home">
+        <span class="brand-moon" aria-hidden="true"></span>
+        <span class="brand-text">SELENE</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#orbit">Orbit Lab</a></li>
+          <li><a href="#missions">Missions</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#facts">Facts</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><button type="button" class="nav-cta nav-cta-btn" data-open-voice>Ask Lunar Expert</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            Earth's Natural Satellite &bull; Lunar Science &amp; Exploration
+          </div>
+          <h1 id="hero-title">Discover the <span class="text-gradient">Moon</span></h1>
+          <p class="hero-lead">
+            Explore 4.5 billion years of lunar history—from the cataclysmic origin of our nearest cosmic neighbor to modern robotic and crewed missions. Throughout this guide, established scientific facts are clearly distinguished from leading theories.
+          </p>
+          <div class="hero-actions">
+            <a href="#overview" class="btn btn-primary">Explore Lunar Science</a>
+            <a href="#orbit" class="btn btn-secondary">Launch Orbit Lab</a>
+            <button type="button" class="btn btn-ghost" data-open-voice>Ask the Voice Expert</button>
+          </div>
+
+          <div class="legend-bar" aria-label="Scientific certainty legend">
+            <span class="badge badge-fact">Established Fact</span>
+            <span class="legend-sep">Verified by direct measurement, samples, or observation</span>
+            <span class="badge badge-theory">Scientific Theory</span>
+            <span class="legend-sep">Best-supported model still being refined</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbital-ring ring-1"></div>
+          <div class="orbital-ring ring-2"></div>
+          <div class="moon-sphere">
+            <div class="moon-crater c1"></div>
+            <div class="moon-crater c2"></div>
+            <div class="moon-crater c3"></div>
+            <div class="moon-crater c4"></div>
+            <div class="moon-mare m1"></div>
+            <div class="moon-mare m2"></div>
+            <div class="moon-mare m3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="quick-stats" aria-label="Key Moon statistics">
+          <div class="stat-card">
+            <dt>Mean Distance</dt>
+            <dd>384,400 km</dd>
+            <span class="stat-note">~30 Earth diameters</span>
+          </div>
+          <div class="stat-card">
+            <dt>Orbital Period</dt>
+            <dd>27.3 days</dd>
+            <span class="stat-note">29.5 days between full moons</span>
+          </div>
+          <div class="stat-card">
+            <dt>Surface Gravity</dt>
+            <dd>1.62 m/s&sup2;</dd>
+            <span class="stat-note">~16.5% of Earth's gravity</span>
+          </div>
+          <div class="stat-card">
+            <dt>Estimated Age</dt>
+            <dd>~4.51 billion yrs</dd>
+            <span class="stat-note">From Apollo &amp; meteorite dating</span>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Moon Overview Section -->
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">01 &bull; Lunar Science</p>
+          <h2 id="overview-title">Moon Overview</h2>
+          <p class="section-subtitle">
+            Understand how the Moon formed, what lies beneath its dusty surface, why its appearance changes each night, and how it shapes life on Earth.
+          </p>
+        </div>
+
+        <!-- Overview Tabs -->
+        <div class="tabs" role="tablist" aria-label="Moon overview topics">
+          <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-formation" id="tab-formation" data-tab="formation">Formation</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-structure" id="tab-structure" data-tab="structure">Structure</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-surface" id="tab-surface" data-tab="surface">Surface</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-phases" id="tab-phases" data-tab="phases">Phases</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-earth" id="tab-earth" data-tab="earth">Earth Relationship</button>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="tab-panels">
+          <!-- Formation -->
+          <div class="tab-panel active" id="panel-formation" role="tabpanel" aria-labelledby="tab-formation">
+            <div class="two-col">
+              <div class="card">
+                <div class="card-top">
+                  <h3>The Giant-Impact Hypothesis</h3>
+                  <span class="badge badge-theory">Scientific Theory</span>
+                </div>
+                <p>
+                  The leading explanation for the Moon's origin is that about <strong>4.51 billion years ago</strong>, a Mars-sized protoplanet—nicknamed <strong>Theia</strong>—collided obliquely with the young proto-Earth. The impact vaporized and ejected a massive disk of molten rock and debris into orbit, which coalesced into the Moon within decades to centuries.
+                </p>
+                <p>
+                  Variants of this model (such as a high-energy synestia or hit-and-run collision) are still actively debated to explain why Earth and the Moon share nearly identical chemical fingerprints.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <h3>What We Know for Certain</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <ul class="styled-list">
+                  <li><strong>Shared isotopes:</strong> Oxygen, titanium, and tungsten isotope ratios in Apollo lunar rocks are virtually indistinguishable from Earth's mantle.</li>
+                  <li><strong>Iron-poor core:</strong> The Moon's metallic core makes up a much smaller fraction of its mass than Earth's, consistent with forming mostly from mantle material.</li>
+                  <li><strong>Magma ocean:</strong> Early lunar rocks (anorthosites) prove the young Moon was once covered by a global ocean of molten rock.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Structure -->
+          <div class="tab-panel" id="panel-structure" role="tabpanel" aria-labelledby="tab-structure" hidden>
+            <div class="structure-grid">
+              <div class="structure-diagram card" aria-label="Interactive diagram of the Moon's internal layers">
+                <svg viewBox="0 0 320 320" class="layers-svg" role="img" aria-label="Cross-section of the Moon showing crust, mantle, partial melt layer, outer core, and inner core">
+                  <circle cx="160" cy="160" r="145" class="layer-ring" data-layer="crust" fill="#475569" stroke="#94a3b8" stroke-width="2" />
+                  <circle cx="160" cy="160" r="128" class="layer-ring" data-layer="mantle" fill="#64748b" stroke="#cbd5e1" stroke-width="1.5" />
+                  <circle cx="160" cy="160" r="68" class="layer-ring" data-layer="melt" fill="#9a3412" stroke="#fb923c" stroke-width="1.5" />
+                  <circle cx="160" cy="160" r="48" class="layer-ring" data-layer="outer-core" fill="#ea580c" stroke="#fdba74" stroke-width="1.5" />
+                  <circle cx="160" cy="160" r="28" class="layer-ring" data-layer="inner-core" fill="#fef08a" stroke="#ffffff" stroke-width="1.5" />
+                  <text x="160" y="31" text-anchor="middle" class="svg-label">Crust</text>
+                  <text x="160" y="65" text-anchor="middle" class="svg-label">Mantle</text>
+                  <text x="160" y="106" text-anchor="middle" class="svg-label">Partial Melt</text>
+                  <text x="160" y="164" text-anchor="middle" class="svg-label dark">Core</text>
+                </svg>
+                <p class="caption">Click a layer button to inspect its composition and depth.</p>
+                <div class="layer-buttons" role="group" aria-label="Select lunar layer">
+                  <button class="chip active" data-layer-btn="crust">Crust</button>
+                  <button class="chip" data-layer-btn="mantle">Mantle</button>
+                  <button class="chip" data-layer-btn="melt">Partial Melt</button>
+                  <button class="chip" data-layer-btn="outer-core">Outer Core</button>
+                  <button class="chip" data-layer-btn="inner-core">Inner Core</button>
+                </div>
+              </div>
+              <div class="card layer-detail" id="layer-detail-card" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Surface -->
+          <div class="tab-panel" id="panel-surface" role="tabpanel" aria-labelledby="tab-surface" hidden>
+            <div class="three-col">
+              <div class="card">
+                <div class="card-top">
+                  <h3>Maria &amp; Highlands</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <p>
+                  The dark patches visible to the naked eye are <strong>lunar maria</strong> ("seas")—vast plains of solidified basaltic lava that flooded ancient impact basins 3 to 4 billion years ago. The brighter, heavily cratered regions are the older <strong>lunar highlands</strong>, rich in light-colored anorthosite.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <h3>Regolith &amp; Craters</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <p>
+                  With no substantial atmosphere or liquid water to erode them, impact craters remain preserved for billions of years. Continuous micrometeorite bombardment has pulverized the surface into <strong>regolith</strong>—a fine, sharp, electrostatically clingy layer of rock dust several meters thick.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <h3>Polar Water Ice</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <p>
+                  Because the Moon's axial tilt is only ~1.5&deg;, the floors of deep craters near the poles never receive direct sunlight. Orbital instruments and the 2009 LCROSS impact confirmed <strong>water ice</strong> trapped in these permanently shadowed regions—a key resource for future exploration.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phases -->
+          <div class="tab-panel" id="panel-phases" role="tabpanel" aria-labelledby="tab-phases" hidden>
+            <div class="card phase-explorer">
+              <div class="phase-header">
+                <div>
+                  <h3>Interactive Lunar Phase Explorer</h3>
+                  <p>Phases are caused by our changing viewing angle of the Moon's sunlit half as it orbits Earth—not by Earth's shadow (that only happens during a lunar eclipse).</p>
+                </div>
+                <span class="badge badge-fact">Established Fact</span>
+              </div>
+
+              <div class="phase-stage">
+                <div class="phase-visual-wrap">
+                  <canvas id="phase-canvas" width="200" height="200" aria-label="Visual representation of the selected Moon phase"></canvas>
+                </div>
+                <div class="phase-info" id="phase-info" aria-live="polite">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="phase-controls">
+                <label for="phase-slider" class="sr-only">Select Moon phase</label>
+                <input type="range" id="phase-slider" min="0" max="7" step="1" value="4" aria-label="Lunar phase selector" />
+                <div class="phase-buttons" id="phase-buttons" role="group" aria-label="Lunar phases"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Earth Relationship -->
+          <div class="tab-panel" id="panel-earth" role="tabpanel" aria-labelledby="tab-earth" hidden>
+            <div class="three-col">
+              <div class="card">
+                <div class="card-top">
+                  <h3>Tides &amp; Tidal Locking</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <p>
+                  The Moon's gravity pulls on Earth's oceans, creating two tidal bulges and driving daily high and low tides. Over billions of years, Earth's stronger gravity slowed the Moon's spin until its rotation period matched its orbital period (<strong>synchronous rotation</strong>), so we always see roughly the same near side.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <h3>Drifting Away</h3>
+                  <span class="badge badge-fact">Established Fact</span>
+                </div>
+                <p>
+                  Laser retroreflectors left by Apollo and Lunokhod missions prove the Moon is receding from Earth at about <strong>3.8 centimeters per year</strong>. As tidal friction transfers angular momentum to the Moon's orbit, Earth's rotation gradually slows by roughly 1.7 milliseconds per century.
+                </p>
+              </div>
+              <div class="card">
+                <div class="card-top">
+                  <h3>Climate Stabilization</h3>
+                  <span class="badge badge-theory">Scientific Theory</span>
+                </div>
+                <p>
+                  Dynamical simulations suggest the Moon's gravitational torque helps stabilize Earth's ~23.5&deg; axial tilt, preventing wild chaotic swings that could destabilize long-term climate. Recent studies continue to refine just how large this stabilizing effect is.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Earth-Moon Orbital Animation Section -->
+    <section class="section section-alt" id="orbit" aria-labelledby="orbit-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">02 &bull; Orbital Mechanics</p>
+          <h2 id="orbit-title">Earth–Moon Orbital Lab</h2>
+          <p class="section-subtitle">
+            Watch Earth and the Moon orbit their shared center of mass (the barycenter), while the Moon keeps one hemisphere locked toward Earth.
+          </p>
+        </div>
+
+        <div class="orbit-layout">
+          <div class="orbit-canvas-card card">
+            <div class="scale-banner" role="note">
+              <strong>Illustrative model — not to scale:</strong> Sizes, orbital distance, and barycenter offset are exaggerated for clarity. In reality, the Moon is ~30 Earth diameters away.
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="orbit-canvas" width="720" height="440" aria-label="Interactive animation of Earth and the Moon orbiting their shared center of mass"></canvas>
+            </div>
+            <div class="orbit-controls" role="group" aria-label="Orbital animation controls">
+              <button class="btn btn-primary btn-sm" id="orbit-play-pause" aria-pressed="true">Pause</button>
+              <button class="btn btn-secondary btn-sm" id="orbit-reset">Reset</button>
+              <div class="speed-control">
+                <label for="orbit-speed">Speed: <span id="orbit-speed-val">1.0x</span></label>
+                <input type="range" id="orbit-speed" min="0.25" max="4" step="0.25" value="1" />
+              </div>
+              <label class="toggle-label">
+                <input type="checkbox" id="orbit-labels" checked />
+                <span>Labels</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="orbit-barycenter" checked />
+                <span>Barycenter</span>
+              </label>
+            </div>
+          </div>
+
+          <aside class="orbit-notes card">
+            <h3>What You Are Seeing</h3>
+            <ul class="styled-list">
+              <li><strong>Shared Barycenter:</strong> Earth doesn't sit perfectly still—both worlds orbit a common center of mass located about 4,670 km from Earth's center (still inside Earth's 6,371 km radius).</li>
+              <li><strong>Tidal Locking:</strong> Notice the glowing marker on the Moon's surface—it always points toward Earth because the Moon spins once per orbit.</li>
+              <li><strong>Sunlight &amp; Phases:</strong> Sunlight arrives from the left in this view, illuminating half of both Earth and the Moon at all times.</li>
+            </ul>
+            <div class="orbit-readout" aria-live="polite">
+              <div class="readout-item">
+                <span>Lunar Day / Orbit</span>
+                <strong id="orbit-day-readout">Day 0.0 / 27.3</strong>
+              </div>
+              <div class="readout-item">
+                <span>Current Phase</span>
+                <strong id="orbit-phase-readout">Full Moon</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lunar Missions Section -->
+    <section class="section" id="missions" aria-labelledby="missions-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">03 &bull; Global Exploration</p>
+          <h2 id="missions-title">Historic &amp; Modern Lunar Missions</h2>
+          <p class="section-subtitle">
+            From early Soviet flybys and Apollo moonwalks to Chinese far-side sample returns, Indian south-polar landings, Japanese pinpoint touch-downs, and the Artemis era.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter lunar missions">
+          <button class="chip active" data-mission-filter="all">All Missions</button>
+          <button class="chip" data-mission-filter="crewed">Crewed</button>
+          <button class="chip" data-mission-filter="robotic">Robotic</button>
+          <button class="chip" data-mission-filter="NASA">NASA</button>
+          <button class="chip" data-mission-filter="USSR">Soviet Union</button>
+          <button class="chip" data-mission-filter="CNSA">CNSA (China)</button>
+          <button class="chip" data-mission-filter="ISRO">ISRO (India)</button>
+          <button class="chip" data-mission-filter="JAXA">JAXA (Japan)</button>
+        </div>
+
+        <div class="missions-grid" id="missions-grid" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Timeline Section -->
+    <section class="section section-alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">04 &bull; Chronology</p>
+          <h2 id="timeline-title">Interactive Lunar Timeline</h2>
+          <p class="section-subtitle">
+            Follow lunar history from top to bottom. Filter by era or click any milestone to highlight its full story.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter timeline milestones">
+          <button class="chip active" data-timeline-filter="all">All Milestones</button>
+          <button class="chip" data-timeline-filter="Science">Science</button>
+          <button class="chip" data-timeline-filter="Robotic">Robotic</button>
+          <button class="chip" data-timeline-filter="Crewed">Crewed</button>
+        </div>
+
+        <div class="vtimeline" id="timeline-list" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Surprising Moon Facts Section -->
+    <section class="section" id="facts" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="section-header facts-header-row">
+          <div>
+            <p class="section-kicker">05 &bull; Remarkable Realities</p>
+            <h2 id="facts-title">Surprising Moon Facts</h2>
+            <p class="section-subtitle">
+              Click any card to reveal the science behind it, or hit <strong>Surprise Me</strong> for a random highlight.
+            </p>
+          </div>
+          <div class="facts-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="fact-surprise-btn">&#10024; Surprise Me</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="fact-toggle-all">Expand All</button>
+          </div>
+        </div>
+
+        <div class="facts-grid" id="facts-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section class="section section-alt" id="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">06 &bull; Test Your Knowledge</p>
+          <h2 id="quiz-title">Lunar Expert Quiz</h2>
+          <p class="section-subtitle">
+            Put your lunar knowledge to the test with instant feedback, concise explanations, and a final mission rank.
+          </p>
+        </div>
+
+        <div class="quiz-card card" id="quiz-container">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom-Left Voice Expert Widget -->
+  <div class="voice-widget" id="voice-agent">
+    <div class="voice-popup card" id="voice-popup" role="dialog" aria-labelledby="voice-title" aria-hidden="true" hidden>
+      <div class="voice-popup-header">
+        <div>
+          <h2 id="voice-title" class="voice-popup-title">Lunar Voice Expert</h2>
+          <div class="status-indicator">
+            <span class="status-dot" id="voice-status-dot" aria-hidden="true"></span>
+            <span id="voice-status-text">Ready — click Speak or type below</span>
+          </div>
+        </div>
+        <button type="button" class="voice-close-btn" id="voice-close-btn" aria-label="Close Lunar Voice Expert">&times;</button>
+      </div>
+
+      <div class="voice-controls" role="group" aria-label="Voice assistant controls">
+        <button class="btn btn-primary btn-sm" id="voice-mic-btn" type="button" aria-pressed="false">
+          <span aria-hidden="true">&#127908;</span> Speak
+        </button>
+        <button class="btn btn-secondary btn-sm" id="voice-mute-btn" type="button" aria-pressed="false">
+          <span aria-hidden="true">&#128266;</span> Mute
+        </button>
+        <button class="btn btn-ghost btn-sm" id="voice-stop-btn" type="button">
+          <span aria-hidden="true">&#9209;</span> Stop
+        </button>
+      </div>
+
+      <div class="transcript" id="voice-transcript" role="log" aria-live="polite" aria-label="Conversation transcript">
+        <div class="msg msg-agent">
+          <div class="msg-author">Lunar Expert</div>
+          <p>Hi! Ask me anything about the Moon, its missions, or this website. Mic permission is only requested if you click Speak.</p>
+        </div>
+      </div>
+
+      <form class="voice-text-form" id="voice-text-form">
+        <label for="voice-text-input" class="sr-only">Type a question about the Moon</label>
+        <input type="text" id="voice-text-input" placeholder="Ask about the Moon..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+
+      <div class="suggested-prompts" aria-label="Suggested questions">
+        <button type="button" class="chip prompt-chip">How did the Moon form?</button>
+        <button type="button" class="chip prompt-chip">Why only one side?</button>
+        <button type="button" class="chip prompt-chip">Is there water?</button>
+      </div>
+    </div>
+
+    <button type="button" class="voice-launcher" id="voice-launcher" aria-expanded="false" aria-controls="voice-popup">
+      <span class="voice-launcher-icon" aria-hidden="true">&#127908;</span>
+      <span class="voice-launcher-label">Ask Lunar Expert</span>
+    </button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>SELENE</strong> &mdash; Interactive Lunar Science &amp; Exploration Guide.</p>
+      <p class="footer-note">Built for curious minds. Distinguishing established lunar facts from active scientific theories.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
